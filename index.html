@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузить фото и задать вопрос</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 Загрузите фото и задайте вопрос</h1>
+            <p>Выберите изображение и спросите что угодно о нём</p>
+        </header>
+
+        <main>
+            <!-- Область загрузки изображения -->
+            <div class="upload-section">
+                <div id="dropZone" class="drop-zone">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                    </svg>
+                    <p class="drop-text">Перетащите изображение сюда</p>
+                    <p class="or-text">или</p>
+                    <label for="fileInput" class="upload-btn">Выберите файл</label>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <p class="hint">Поддерживаются форматы: JPG, PNG, GIF, WebP</p>
+                </div>
+
+                <!-- Предпросмотр изображения -->
+                <div id="imagePreview" class="image-preview" style="display: none;">
+                    <img id="previewImg" src="" alt="Загруженное изображение">
+                    <button id="removeImage" class="remove-btn" title="Удалить изображение">✕</button>
+                </div>
+            </div>
+
+            <!-- Секция вопросов -->
+            <div id="questionSection" class="question-section" style="display: none;">
+                <div class="chat-container">
+                    <div id="chatHistory" class="chat-history">
+                        <!-- Здесь будут отображаться вопросы и ответы -->
+                    </div>
+                    
+                    <div class="input-container">
+                        <textarea 
+                            id="questionInput" 
+                            placeholder="Задайте вопрос об изображении..."
+                            rows="3"
+                        ></textarea>
+                        <button id="askButton" class="ask-btn">
+                            <span>Спросить</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Совет: Вы можете спросить о содержании изображения, попросить описание, или задать любой другой вопрос</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
